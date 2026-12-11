@@ -33,7 +33,6 @@
         <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
             @foreach ($barangList as $item)
                 @php
-                    $hasPromo = $item->diskonAktif->count() > 0;
                     $isLow = $item->stok <= $item->stok_minimal;
                 @endphp
                 <div class="product-card group relative bg-white rounded-2xl p-4 border border-slate-100 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-[#15803D]/40 transition-all duration-200 cursor-pointer flex flex-col justify-between {{ $item->stok <= 0 ? 'opacity-50 pointer-events-none' : '' }}"
@@ -41,11 +40,6 @@
                      data-name="{{ strtolower($item->nama_barang) }}"
                      data-kategori="{{ $item->kategori_id }}"
                      onclick="addToCart({{ $item->id }}, '{{ addslashes($item->nama_barang) }}', {{ $item->harga }}, {{ $item->stok }})">
-                    @if ($hasPromo)
-                        <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-400 text-amber-950 shadow-xs">
-                            Promo
-                        </span>
-                    @endif
                     <div>
                         <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden mb-3 border border-slate-100">
                             @if ($item->gambar)
@@ -89,12 +83,8 @@
         </div>
 
         <div class="p-5 border-t border-slate-100 bg-slate-50/70 rounded-b-2xl space-y-3.5">
-            <!-- Ringkasan Harga & Diskon -->
+            <!-- Ringkasan Harga -->
             <div class="space-y-1 text-sm">
-                <div class="flex justify-between text-slate-500">
-                    <span>Total Diskon</span>
-                    <span id="diskonDisplay" class="font-bold text-amber-600">- Rp 0</span>
-                </div>
                 <div class="flex justify-between items-center">
                     <span class="font-semibold text-slate-700">Total Bayar</span>
                     <span id="subtotalDisplay" class="text-xl font-extrabold text-slate-800">Rp 0</span>
@@ -159,7 +149,6 @@
     ])->values();
 @endphp
 <script>
-    const activeDiscounts = @json($diskonAktif);
     const allProducts = @json($allProductsJs);
 
     let cart = [];
@@ -168,20 +157,6 @@
 
     function formatRupiah(angka) {
         return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
-    }
-
-    function getBestDiscountPerUnit(barangId, harga, qty) {
-        let best = 0;
-        activeDiscounts.forEach(d => {
-            if (d.status !== 'aktif' || qty < d.minimal_qty) return;
-            if (d.barang_id === null || Number(d.barang_id) === Number(barangId)) {
-                const pot = d.tipe === 'persen'
-                    ? Math.round(harga * (d.nilai_diskon / 100))
-                    : Math.min(harga, Number(d.nilai_diskon));
-                if (pot > best) best = pot;
-            }
-        });
-        return best;
     }
 
     function setStatusBayar(status) {
@@ -305,17 +280,13 @@
 
     function updateTotals() {
         let totalBayar = 0;
-        let totalDiskon = 0;
         cart.forEach(item => {
-            const discPerUnit = getBestDiscountPerUnit(item.barang_id, item.harga, item.jumlah);
-            totalDiskon += discPerUnit * item.jumlah;
-            totalBayar += Math.max(0, item.harga - discPerUnit) * item.jumlah;
+            totalBayar += item.harga * item.jumlah;
         });
 
         const bayar = parseInt(document.getElementById('uangBayar').value || '0', 10);
         const kembalian = Math.max(0, bayar - totalBayar);
 
-        document.getElementById('diskonDisplay').textContent = '- ' + formatRupiah(totalDiskon);
         document.getElementById('subtotalDisplay').textContent = formatRupiah(totalBayar);
         document.getElementById('kembalianDisplay').textContent = formatRupiah(kembalian);
     }

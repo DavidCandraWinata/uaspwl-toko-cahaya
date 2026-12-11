@@ -50,7 +50,6 @@
         @foreach ($barang as $item)
             @php
                 $isLowStock = $item->stok <= $item->stok_minimal;
-                $hasPromo = $item->diskonAktif->count() > 0;
                 $expStatus = $item->statusExpired();
                 $detailPayload = [
                     'id' => $item->id,
@@ -61,11 +60,6 @@
                     'tanggal_expired_label' => $item->tanggal_expired ? $item->tanggal_expired->format('d/m/Y') : 'Tidak ada',
                     'gambar' => $item->gambar ? asset('storage/' . $item->gambar) : null,
                     'ikon' => $item->kategori->ikon ?? 'fa-solid fa-box',
-                    'promos' => $item->diskonAktif->map(fn ($d) => [
-                        'nama' => $d->nama_promo,
-                        'label' => $d->tipe === 'persen' ? $d->nilai_diskon . '%' : 'Rp ' . number_format($d->nilai_diskon, 0, ',', '.'),
-                        'min_qty' => $d->minimal_qty,
-                    ])->values(),
                 ];
             @endphp
             <div class="catalog-card group bg-white rounded-2xl border border-slate-100 shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
@@ -81,11 +75,6 @@
                     @endif
 
                     <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        @if ($hasPromo)
-                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-400 text-amber-950 shadow-sm">
-                                <i class="fa-solid fa-tag mr-1"></i>Promo
-                            </span>
-                        @endif
                         @if ($isLowStock)
                             <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-500 text-white shadow-sm">
                                 Stok Menipis
@@ -146,10 +135,6 @@
                 <div><span class="text-xs text-slate-400 block">Sisa Stok</span><strong id="detailStok" class="text-slate-800 text-lg"></strong></div>
                 <div class="col-span-2"><span class="text-xs text-slate-400 block">Tanggal Expired</span><strong id="detailExp" class="text-slate-700 text-sm"></strong></div>
             </div>
-            <div id="detailPromoBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                <p class="text-xs font-bold text-amber-800 mb-1"><i class="fa-solid fa-tag mr-1"></i>Promo Tersedia:</p>
-                <ul id="detailPromoList" class="text-xs text-amber-900 list-disc list-inside space-y-0.5"></ul>
-            </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                 <button type="button" onclick="closeDetail()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Tutup</button>
                 <a id="detailPosLink" href="#" class="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#064E3B] text-white text-sm font-bold">
@@ -192,15 +177,6 @@
         document.getElementById('detailHarga').textContent = formatRp(item.harga);
         document.getElementById('detailStok').textContent = item.stok + ' pcs';
         document.getElementById('detailExp').textContent = item.tanggal_expired_label || 'Tidak ada';
-
-        const promoBox = document.getElementById('detailPromoBox');
-        const promoList = document.getElementById('detailPromoList');
-        if (item.promos && item.promos.length > 0) {
-            promoList.innerHTML = item.promos.map(p => `<li><strong>${p.nama}</strong>: Potongan ${p.label} (Min. ${p.min_qty} pcs)</li>`).join('');
-            promoBox.classList.remove('hidden');
-        } else {
-            promoBox.classList.add('hidden');
-        }
 
         document.getElementById('detailPosLink').href = `{{ route('kasir.pos') }}?add=${item.id}`;
         document.getElementById('detailModal').classList.remove('hidden');

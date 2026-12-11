@@ -33,23 +33,43 @@ class LaporanController extends Controller
             ->orderBy('tanggal', 'desc')
             ->get();
 
-        // Rekap laba bersih per tanggal: (harga_jual_saat_transaksi - diskon_item - harga_beli_saat_transaksi) * jumlah
-        $labaPerTanggal = DetailPenjualan::query()
+        // Rekap modal & laba bersih per tanggal:
+        // Modal: harga_beli_saat_transaksi * jumlah
+        // Laba: (harga_jual_saat_transaksi - diskon_item - harga_beli_saat_transaksi) * jumlah
+        $detailPerTanggal = DetailPenjualan::query()
             ->join('penjualan', 'detail_penjualan.penjualan_id', '=', 'penjualan.id')
             ->whereBetween('penjualan.tanggal_penjualan', [$start, $end])
             ->select(
                 DB::raw('DATE(penjualan.tanggal_penjualan) as tanggal'),
+                DB::raw('COALESCE(SUM(detail_penjualan.harga_beli_saat_transaksi * detail_penjualan.jumlah), 0) as total_modal'),
                 DB::raw('COALESCE(SUM((detail_penjualan.harga_jual_saat_transaksi - detail_penjualan.diskon_item - detail_penjualan.harga_beli_saat_transaksi) * detail_penjualan.jumlah), 0) as total_laba')
             )
             ->groupBy(DB::raw('DATE(penjualan.tanggal_penjualan)'))
-            ->pluck('total_laba', 'tanggal');
+            ->get()
+            ->keyBy('tanggal');
 
         foreach ($rekapHarian as $row) {
-            $row->total_laba = (int) ($labaPerTanggal[$row->tanggal] ?? 0);
+            $detail = $detailPerTanggal[$row->tanggal] ?? null;
+            $row->total_modal = (int) ($detail->total_modal ?? 0);
+            $row->total_laba = (int) ($detail->total_laba ?? 0);
         }
 
+        // Daftar barang terlaris berdasarkan jumlah unit terjual
+        $barangTerlaris = DetailPenjualan::query()
+            ->join('penjualan', 'detail_penjualan.penjualan_id', '=', 'penjualan.id')
+            ->join('barang', 'detail_penjualan.barang_id', '=', 'barang.id')
+            ->whereBetween('penjualan.tanggal_penjualan', [$start, $end])
+            ->select(
+                'barang.id',
+                'barang.nama_barang',
+                DB::raw('SUM(detail_penjualan.jumlah) as total_terjual')
+            )
+            ->groupBy('barang.id', 'barang.nama_barang')
+            ->orderByDesc('total_terjual')
+            ->get();
+
         $totalOmzet = (int) $rekapHarian->sum('total_omzet');
-        $totalDiskon = (int) $rekapHarian->sum('total_diskon');
+        $totalModal = (int) $rekapHarian->sum('total_modal');
         $totalLaba = (int) $rekapHarian->sum('total_laba');
         $totalTransaksi = (int) $rekapHarian->sum('jumlah_transaksi');
 
@@ -57,8 +77,9 @@ class LaporanController extends Controller
             'startDate',
             'endDate',
             'rekapHarian',
+            'barangTerlaris',
             'totalOmzet',
-            'totalDiskon',
+            'totalModal',
             'totalLaba',
             'totalTransaksi'
         ));

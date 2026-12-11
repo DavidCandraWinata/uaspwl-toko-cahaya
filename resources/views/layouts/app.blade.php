@@ -85,11 +85,6 @@
                         <i class="fa-solid fa-boxes-stacked w-5 text-center"></i>
                         <span>Etalase Barang</span>
                     </a>
-                    <a href="{{ route('admin.diskon.index') }}"
-                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.diskon.*') ? 'bg-[#15803D] text-white shadow-md' : 'text-emerald-100/80 hover:bg-white/10 hover:text-white' }}">
-                        <i class="fa-solid fa-percent w-5 text-center"></i>
-                        <span>Promo &amp; Diskon</span>
-                    </a>
                     <a href="{{ route('admin.barang_masuk.index') }}"
                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.barang_masuk.*') ? 'bg-[#15803D] text-white shadow-md' : 'text-emerald-100/80 hover:bg-white/10 hover:text-white' }}">
                         <i class="fa-solid fa-truck-ramp-box w-5 text-center"></i>

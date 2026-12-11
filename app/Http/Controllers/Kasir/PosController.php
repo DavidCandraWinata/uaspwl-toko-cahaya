@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Kasir;
 use App\Http\Controllers\Controller;
 use App\Models\Barang;
 use App\Models\DetailPenjualan;
-use App\Models\Diskon;
 use App\Models\Kategori;
 use App\Models\Penjualan;
 use Illuminate\Http\JsonResponse;
@@ -20,10 +19,9 @@ class PosController extends Controller
     public function index(): View
     {
         $kategoriList = Kategori::orderBy('nama_kategori')->get();
-        $barangList = Barang::with(['kategori', 'diskonAktif'])->orderBy('nama_barang')->get();
-        $diskonAktif = Diskon::where('status', 'aktif')->get();
+        $barangList = Barang::with('kategori')->orderBy('nama_barang')->get();
 
-        return view('kasir.pos', compact('kategoriList', 'barangList', 'diskonAktif'));
+        return view('kasir.pos', compact('kategoriList', 'barangList'));
     }
 
     public function store(Request $request): JsonResponse
@@ -47,9 +45,7 @@ class PosController extends Controller
         }
 
         $penjualan = DB::transaction(function () use ($validated) {
-            $activeDiscounts = Diskon::where('status', 'aktif')->get();
             $totalHarga = 0;
-            $totalDiskon = 0;
             $preparedItems = [];
 
             foreach ($validated['items'] as $item) {
@@ -61,21 +57,8 @@ class PosController extends Controller
                     ]);
                 }
 
-                // Cari diskon terbaik yang berlaku (spesifik barang atau umum)
-                $bestDiskonPerUnit = 0;
-                foreach ($activeDiscounts as $diskon) {
-                    if ($diskon->barang_id === null || (int) $diskon->barang_id === (int) $barang->id) {
-                        $potongan = $diskon->hitungPotonganPerUnit((int) $barang->harga, (int) $item['jumlah']);
-                        if ($potongan > $bestDiskonPerUnit) {
-                            $bestDiskonPerUnit = $potongan;
-                        }
-                    }
-                }
-
-                $hargaSetelahDiskon = max(0, (int) $barang->harga - $bestDiskonPerUnit);
-                $subtotal = $hargaSetelahDiskon * (int) $item['jumlah'];
+                $subtotal = (int) $barang->harga * (int) $item['jumlah'];
                 $totalHarga += $subtotal;
-                $totalDiskon += ($bestDiskonPerUnit * (int) $item['jumlah']);
 
                 $preparedItems[] = [
                     'barang' => $barang,
@@ -83,7 +66,7 @@ class PosController extends Controller
                     'harga_satuan' => (int) $barang->harga,
                     'harga_beli_saat_transaksi' => (int) $barang->harga_beli,
                     'harga_jual_saat_transaksi' => (int) $barang->harga,
-                    'diskon_item' => $bestDiskonPerUnit,
+                    'diskon_item' => 0,
                     'subtotal' => $subtotal,
                 ];
             }
@@ -107,7 +90,7 @@ class PosController extends Controller
                 'nama_pelanggan' => ! empty(trim((string) ($validated['nama_pelanggan'] ?? ''))) ? trim((string) $validated['nama_pelanggan']) : null,
                 'tanggal_penjualan' => now(),
                 'total_harga' => $totalHarga,
-                'total_diskon' => $totalDiskon,
+                'total_diskon' => 0,
                 'bayar' => $bayar,
                 'kembalian' => $kembalian,
                 'status_bayar' => $validated['status_bayar'],

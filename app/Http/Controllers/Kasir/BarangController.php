@@ -15,7 +15,7 @@ class BarangController extends Controller
         $kategoriId = $request->get('kategori_id');
         $search = $request->get('search');
 
-        $barang = Barang::with(['kategori', 'diskonAktif'])
+        $barang = Barang::with('kategori')
             ->when($kategoriId, fn ($q) => $q->where('kategori_id', $kategoriId))
             ->when($search, fn ($q) => $q->where('nama_barang', 'like', "%{$search}%"))
             ->orderBy('nama_barang')

@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\BarangController as AdminBarangController;
 use App\Http\Controllers\Admin\BarangMasukController as AdminBarangMasukController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\DiskonController as AdminDiskonController;
 use App\Http\Controllers\Admin\KasirController as AdminKasirController;
 use App\Http\Controllers\Admin\KategoriController as AdminKategoriController;
 use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
@@ -47,11 +46,6 @@ Route::get('/admin/barang', [AdminBarangController::class, 'index'])->name('admi
 Route::post('/admin/barang', [AdminBarangController::class, 'store'])->name('admin.barang.store');
 Route::put('/admin/barang/{barang}', [AdminBarangController::class, 'update'])->name('admin.barang.update');
 Route::delete('/admin/barang/{barang}', [AdminBarangController::class, 'destroy'])->name('admin.barang.destroy');
-
-Route::get('/admin/diskon', [AdminDiskonController::class, 'index'])->name('admin.diskon.index');
-Route::post('/admin/diskon', [AdminDiskonController::class, 'store'])->name('admin.diskon.store');
-Route::put('/admin/diskon/{diskon}', [AdminDiskonController::class, 'update'])->name('admin.diskon.update');
-Route::delete('/admin/diskon/{diskon}', [AdminDiskonController::class, 'destroy'])->name('admin.diskon.destroy');
 
 Route::get('/admin/barang-masuk', [AdminBarangMasukController::class, 'index'])->name('admin.barang_masuk.index');
 Route::post('/admin/barang-masuk', [AdminBarangMasukController::class, 'store'])->name('admin.barang_masuk.store');

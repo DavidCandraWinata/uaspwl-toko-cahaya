@@ -58,7 +58,6 @@
         @foreach ($barang as $item)
             @php
                 $isLowStock = $item->stok <= $item->stok_minimal;
-                $hasPromo = $item->diskonAktif->count() > 0;
                 $expStatus = $item->statusExpired();
                 $detailPayload = [
                     'id' => $item->id,
@@ -74,11 +73,6 @@
                     'exp_status' => $expStatus,
                     'gambar' => $item->gambar ? asset('storage/' . $item->gambar) : null,
                     'ikon' => $item->kategori->ikon ?? 'fa-solid fa-box',
-                    'promos' => $item->diskonAktif->map(fn ($d) => [
-                        'nama' => $d->nama_promo,
-                        'label' => $d->tipe === 'persen' ? $d->nilai_diskon . '%' : 'Rp ' . number_format($d->nilai_diskon, 0, ',', '.'),
-                        'min_qty' => $d->minimal_qty,
-                    ])->values(),
                 ];
             @endphp
             <div class="catalog-card group bg-white rounded-2xl border border-slate-100 shadow-sm hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
@@ -95,11 +89,6 @@
                     @endif
 
                     <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        @if ($hasPromo)
-                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-400 text-amber-950 shadow-sm">
-                                <i class="fa-solid fa-tag mr-1"></i>Promo
-                            </span>
-                        @endif
                         @if ($isLowStock)
                             <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-500 text-white shadow-sm">
                                 Stok Menipis
@@ -162,10 +151,6 @@
                 <div><span class="text-xs text-slate-400 block">Stok Saat Ini</span><strong id="detailStok" class="text-slate-800"></strong></div>
                 <div><span class="text-xs text-slate-400 block">Stok Minimal</span><strong id="detailStokMin" class="text-slate-800"></strong></div>
                 <div class="col-span-2"><span class="text-xs text-slate-400 block">Tanggal Expired</span><strong id="detailExp" class="text-slate-800"></strong></div>
-            </div>
-            <div id="detailPromoBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                <p class="text-xs font-bold text-amber-800 mb-1"><i class="fa-solid fa-tag mr-1"></i>Aturan Diskon Aktif:</p>
-                <ul id="detailPromoList" class="text-xs text-amber-900 list-disc list-inside space-y-0.5"></ul>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                 <form id="detailDeleteForm" method="POST" onsubmit="return confirm('Yakin ingin menghapus barang ini?')">
@@ -335,15 +320,6 @@
         document.getElementById('detailStok').textContent = item.stok + ' pcs';
         document.getElementById('detailStokMin').textContent = item.stok_minimal + ' pcs';
         document.getElementById('detailExp').textContent = item.tanggal_expired_label || 'Tidak ada';
-
-        const promoBox = document.getElementById('detailPromoBox');
-        const promoList = document.getElementById('detailPromoList');
-        if (item.promos && item.promos.length > 0) {
-            promoList.innerHTML = item.promos.map(p => `<li><strong>${p.nama}</strong>: Potongan ${p.label} (Min. ${p.min_qty} pcs)</li>`).join('');
-            promoBox.classList.remove('hidden');
-        } else {
-            promoBox.classList.add('hidden');
-        }
 
         document.getElementById('detailDeleteForm').action = `/admin/barang/${item.id}`;
         document.getElementById('detailEditBtn').onclick = () => {

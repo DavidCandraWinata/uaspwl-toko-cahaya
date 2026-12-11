@@ -62,16 +62,6 @@ class Barang extends Model
         return $this->hasMany(DetailPenjualan::class, 'barang_id');
     }
 
-    public function diskon(): HasMany
-    {
-        return $this->hasMany(Diskon::class, 'barang_id');
-    }
-
-    public function diskonAktif(): HasMany
-    {
-        return $this->hasMany(Diskon::class, 'barang_id')->where('status', 'aktif');
-    }
-
     public function barangMasuk(): HasMany
     {
         return $this->hasMany(BarangMasuk::class, 'barang_id');
