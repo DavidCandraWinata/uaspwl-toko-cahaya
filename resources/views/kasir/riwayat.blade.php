@@ -6,7 +6,7 @@
 <div class="space-y-6">
     <div>
         <h1 class="text-2xl font-extrabold text-slate-800">Riwayat Transaksi</h1>
-        <p class="text-sm text-slate-500 mt-0.5">Daftar hasil transaksi penjualan yang Anda layani</p>
+        <p class="text-sm text-slate-500 mt-0.5">Daftar hasil transaksi penjualan, status Lunas/Kasbon, dan cetak ulang struk</p>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
@@ -34,13 +34,12 @@
             <table class="w-full text-sm text-left">
                 <thead class="text-xs uppercase text-slate-500 bg-slate-50 border-b border-slate-100">
                     <tr>
-                        <th class="px-6 py-3.5">No</th>
-                        <th class="px-6 py-3.5">Kode Transaksi</th>
-                        <th class="px-6 py-3.5">Tanggal</th>
-                        <th class="px-6 py-3.5 text-right">Total Harga</th>
-                        <th class="px-6 py-3.5 text-right">Bayar</th>
-                        <th class="px-6 py-3.5 text-right">Kembalian</th>
-                        <th class="px-6 py-3.5 text-center">Detail</th>
+                        <th class="px-5 py-3.5">No</th>
+                        <th class="px-5 py-3.5">Kode Transaksi</th>
+                        <th class="px-5 py-3.5">Tanggal</th>
+                        <th class="px-5 py-3.5 text-center">Status</th>
+                        <th class="px-5 py-3.5 text-right">Total</th>
+                        <th class="px-5 py-3.5 text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -54,24 +53,41 @@
                             ])->values();
                         @endphp
                         <tr class="hover:bg-slate-50/70">
-                            <td class="px-6 py-4 text-slate-500">{{ $transaksi->firstItem() + $index }}</td>
-                            <td class="px-6 py-4 font-bold text-slate-800">{{ $trx->kode_transaksi }}</td>
-                            <td class="px-6 py-4 text-slate-600">{{ $trx->tanggal_penjualan->format('d/m/Y H:i') }}</td>
-                            <td class="px-6 py-4 text-right font-bold text-[#15803D]">Rp {{ number_format($trx->total_harga, 0, ',', '.') }}</td>
-                            <td class="px-6 py-4 text-right text-slate-700">Rp {{ number_format($trx->bayar, 0, ',', '.') }}</td>
-                            <td class="px-6 py-4 text-right text-slate-700">Rp {{ number_format($trx->kembalian, 0, ',', '.') }}</td>
-                            <td class="px-6 py-4 text-center">
-                                <button type="button"
-                                        onclick='openDetailModal(@json($trx->kode_transaksi), @json($trx->tanggal_penjualan->format("d/m/Y H:i")), {{ $trx->total_harga }}, {{ $trx->bayar }}, {{ $trx->kembalian }}, @json($itemsJson))'
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-bold transition">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span>Lihat Detail</span>
-                                </button>
+                            <td class="px-5 py-4 text-slate-500">{{ $transaksi->firstItem() + $index }}</td>
+                            <td class="px-5 py-4">
+                                <p class="font-bold text-slate-800">{{ $trx->kode_transaksi }}</p>
+                                @if ($trx->nama_pelanggan)
+                                    <p class="text-xs text-slate-500">Pelanggan: {{ $trx->nama_pelanggan }}</p>
+                                @endif
+                            </td>
+                            <td class="px-5 py-4 text-slate-600">{{ $trx->tanggal_penjualan->format('d/m/Y H:i') }}</td>
+                            <td class="px-5 py-4 text-center">
+                                @if ($trx->status_bayar === 'kasbon')
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Kasbon</span>
+                                @else
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Lunas</span>
+                                @endif
+                            </td>
+                            <td class="px-5 py-4 text-right font-bold text-[#15803D]">Rp {{ number_format($trx->total_harga, 0, ',', '.') }}</td>
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-center gap-2">
+                                    <button type="button"
+                                            onclick='openDetailModal(@json($trx->kode_transaksi), @json($trx->tanggal_penjualan->format("d/m/Y H:i")), @json($trx->status_bayar), @json($trx->nama_pelanggan), {{ $trx->total_harga }}, {{ $trx->bayar }}, {{ $trx->kembalian }}, @json($itemsJson))'
+                                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span>Detail</span>
+                                    </button>
+                                    <a href="{{ route('kasir.struk', $trx) }}"
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-bold transition">
+                                        <i class="fa-solid fa-print"></i>
+                                        <span>Struk</span>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-slate-400">
+                            <td colspan="6" class="px-6 py-10 text-center text-slate-400">
                                 Belum ada riwayat transaksi.
                             </td>
                         </tr>
@@ -88,7 +104,7 @@
     </div>
 </div>
 
-<!-- Modal Detail Transaksi (Tanpa Cetak Struk) -->
+<!-- Modal Detail Transaksi -->
 <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -101,9 +117,19 @@
             </button>
         </div>
         <div class="p-6 space-y-4">
-            <div class="text-xs text-slate-500 flex justify-between">
-                <span>Tanggal Transaksi</span>
-                <span id="modalTanggal" class="font-semibold text-slate-700"></span>
+            <div class="space-y-1 text-xs text-slate-500">
+                <div class="flex justify-between">
+                    <span>Tanggal Transaksi</span>
+                    <span id="modalTanggal" class="font-semibold text-slate-700"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Status Pembayaran</span>
+                    <span id="modalStatus"></span>
+                </div>
+                <div id="modalPelangganRow" class="hidden flex justify-between">
+                    <span>Nama Pelanggan</span>
+                    <span id="modalPelanggan" class="font-semibold text-slate-700"></span>
+                </div>
             </div>
 
             <div id="modalItems" class="divide-y divide-slate-100 border-y border-slate-100 py-2 max-h-60 overflow-y-auto space-y-2"></div>
@@ -140,9 +166,21 @@
         return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
     }
 
-    function openDetailModal(kode, tanggal, total, bayar, kembalian, items) {
+    function openDetailModal(kode, tanggal, status, pelanggan, total, bayar, kembalian, items) {
         document.getElementById('modalKode').textContent = kode;
         document.getElementById('modalTanggal').textContent = tanggal;
+        document.getElementById('modalStatus').innerHTML = status === 'kasbon'
+            ? '<span class="px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800">Kasbon</span>'
+            : '<span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700">Lunas</span>';
+
+        const pRow = document.getElementById('modalPelangganRow');
+        if (pelanggan) {
+            document.getElementById('modalPelanggan').textContent = pelanggan;
+            pRow.classList.remove('hidden');
+        } else {
+            pRow.classList.add('hidden');
+        }
+
         document.getElementById('modalTotal').textContent = formatRp(total);
         document.getElementById('modalBayar').textContent = formatRp(bayar);
         document.getElementById('modalKembalian').textContent = formatRp(kembalian);

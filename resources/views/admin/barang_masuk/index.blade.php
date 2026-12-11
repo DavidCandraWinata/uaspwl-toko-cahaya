@@ -52,6 +52,11 @@
                     <input type="date" name="tanggal_masuk" required value="{{ date('Y-m-d') }}"
                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
                 </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Expired Baru <span class="text-xs font-normal text-slate-400">(opsional)</span></label>
+                    <input type="date" name="tanggal_expired"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                </div>
                 <button type="submit"
                         class="w-full py-3 rounded-xl bg-[#15803D] hover:bg-[#064E3B] text-white font-bold text-sm shadow-sm transition">
                     Simpan Barang Masuk

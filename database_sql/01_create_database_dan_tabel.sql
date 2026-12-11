@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS `barang` (
   `harga_beli` INT NOT NULL DEFAULT 0,
   `stok` INT NOT NULL DEFAULT 0,
   `stok_minimal` INT NOT NULL DEFAULT 5,
+  `tanggal_expired` DATE NULL,
   `gambar` VARCHAR(255) NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_barang_kategori`

@@ -14,13 +14,18 @@ class BarangController extends Controller
 {
     public function index(Request $request): View
     {
+        $kategoriId = $request->get('kategori_id');
+        $search = $request->get('search');
+
         $barang = Barang::with(['kategori', 'diskonAktif'])
+            ->when($kategoriId, fn ($q) => $q->where('kategori_id', $kategoriId))
+            ->when($search, fn ($q) => $q->where('nama_barang', 'like', "%{$search}%"))
             ->orderBy('nama_barang')
             ->get();
 
         $kategoriList = Kategori::orderBy('nama_kategori')->get();
 
-        return view('admin.barang.index', compact('barang', 'kategoriList'));
+        return view('admin.barang.index', compact('barang', 'kategoriList', 'kategoriId', 'search'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -32,6 +37,7 @@ class BarangController extends Controller
             'harga_beli' => ['required', 'integer', 'min:0'],
             'stok' => ['required', 'integer', 'min:0'],
             'stok_minimal' => ['required', 'integer', 'min:0'],
+            'tanggal_expired' => ['nullable', 'date'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
@@ -53,6 +59,7 @@ class BarangController extends Controller
             'harga_beli' => ['required', 'integer', 'min:0'],
             'stok' => ['required', 'integer', 'min:0'],
             'stok_minimal' => ['required', 'integer', 'min:0'],
+            'tanggal_expired' => ['nullable', 'date'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 

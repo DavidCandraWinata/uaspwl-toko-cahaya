@@ -137,7 +137,14 @@ class PosController extends Controller
                 ? "Transaksi Kasbon atas nama {$penjualan->nama_pelanggan} berhasil disimpan ({$penjualan->kode_transaksi})."
                 : "Transaksi berhasil disimpan ({$penjualan->kode_transaksi}).",
             'kode_transaksi' => $penjualan->kode_transaksi,
-            'redirect_url' => $penjualan->status_bayar === 'kasbon' ? route('kasbon.index') : route('kasir.riwayat'),
+            'redirect_url' => route('kasir.struk', $penjualan),
         ]);
+    }
+
+    public function struk(Penjualan $penjualan): View
+    {
+        $penjualan->load(['user', 'detailPenjualan.barang']);
+
+        return view('kasir.struk', compact('penjualan'));
     }
 }

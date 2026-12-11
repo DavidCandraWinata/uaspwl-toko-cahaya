@@ -17,25 +17,38 @@
         </button>
     </div>
 
-    <!-- Real-time Search & Filter Kategori -->
+    <!-- Search & Filter Kategori -->
     <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-4">
-        <div class="relative max-w-lg">
-            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </span>
-            <input type="text" id="catalogSearch" oninput="filterCatalog()" placeholder="Cari nama barang secara real-time..."
-                   class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#15803D]/30 focus:border-[#15803D] focus:bg-white transition">
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="selectCat('all', this)"
-                    class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#15803D] text-white shadow-sm transition">
-                Semua
+        <form action="{{ route('admin.barang.index') }}" method="GET" class="flex flex-wrap gap-2 max-w-xl">
+            @if ($kategoriId)
+                <input type="hidden" name="kategori_id" value="{{ $kategoriId }}">
+            @endif
+            <div class="relative flex-1 min-w-[220px]">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="catalogSearch" name="search" value="{{ $search }}" placeholder="Cari nama barang lalu tekan Enter..."
+                       class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#15803D]/30 focus:border-[#15803D] focus:bg-white transition">
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#064E3B] text-white text-sm font-bold transition">
+                Cari
             </button>
+            @if ($search || $kategoriId)
+                <a href="{{ route('admin.barang.index') }}" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-sm font-semibold transition">
+                    Reset
+                </a>
+            @endif
+        </form>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('admin.barang.index') }}"
+               class="px-4 py-2 rounded-xl text-xs font-bold transition {{ empty($kategoriId) ? 'bg-[#15803D] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                Semua
+            </a>
             @foreach ($kategoriList as $kat)
-                <button type="button" onclick="selectCat('{{ $kat->id }}', this)"
-                        class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                <a href="{{ route('admin.barang.index', ['kategori_id' => $kat->id]) }}"
+                   class="px-4 py-2 rounded-xl text-xs font-bold transition {{ (string) $kategoriId === (string) $kat->id ? 'bg-[#15803D] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                     {{ $kat->nama_kategori }}
-                </button>
+                </a>
             @endforeach
         </div>
     </div>
@@ -46,6 +59,7 @@
             @php
                 $isLowStock = $item->stok <= $item->stok_minimal;
                 $hasPromo = $item->diskonAktif->count() > 0;
+                $expStatus = $item->statusExpired();
                 $detailPayload = [
                     'id' => $item->id,
                     'kategori_id' => $item->kategori_id,
@@ -55,6 +69,9 @@
                     'harga_beli' => $item->harga_beli,
                     'stok' => $item->stok,
                     'stok_minimal' => $item->stok_minimal,
+                    'tanggal_expired' => $item->tanggal_expired ? $item->tanggal_expired->format('Y-m-d') : '',
+                    'tanggal_expired_label' => $item->tanggal_expired ? $item->tanggal_expired->format('d/m/Y') : 'Tidak ada',
+                    'exp_status' => $expStatus,
                     'gambar' => $item->gambar ? asset('storage/' . $item->gambar) : null,
                     'ikon' => $item->kategori->ikon ?? 'fa-solid fa-box',
                     'promos' => $item->diskonAktif->map(fn ($d) => [
@@ -86,6 +103,15 @@
                         @if ($isLowStock)
                             <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-500 text-white shadow-sm">
                                 Stok Menipis
+                            </span>
+                        @endif
+                        @if ($expStatus === 'expired')
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-700 text-white shadow-sm">
+                                Expired
+                            </span>
+                        @elseif ($expStatus === 'hampir_expired')
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-orange-500 text-white shadow-sm">
+                                Hampir Expired
                             </span>
                         @endif
                     </div>
@@ -135,6 +161,7 @@
                 <div><span class="text-xs text-slate-400 block">Harga Beli (Modal)</span><strong id="detailBeli" class="text-slate-700 text-base"></strong></div>
                 <div><span class="text-xs text-slate-400 block">Stok Saat Ini</span><strong id="detailStok" class="text-slate-800"></strong></div>
                 <div><span class="text-xs text-slate-400 block">Stok Minimal</span><strong id="detailStokMin" class="text-slate-800"></strong></div>
+                <div class="col-span-2"><span class="text-xs text-slate-400 block">Tanggal Expired</span><strong id="detailExp" class="text-slate-800"></strong></div>
             </div>
             <div id="detailPromoBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200">
                 <p class="text-xs font-bold text-amber-800 mb-1"><i class="fa-solid fa-tag mr-1"></i>Aturan Diskon Aktif:</p>
@@ -201,6 +228,10 @@
                 </div>
             </div>
             <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Expired <span class="text-xs font-normal text-slate-400">(opsional, kosongkan jika tidak ada)</span></label>
+                <input type="date" name="tanggal_expired" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+            </div>
+            <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Foto Produk (opsional)</label>
                 <input type="file" name="gambar" accept="image/*" class="w-full text-sm text-slate-500">
             </div>
@@ -255,6 +286,10 @@
                 </div>
             </div>
             <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Expired <span class="text-xs font-normal text-slate-400">(opsional)</span></label>
+                <input type="date" id="editExpired" name="tanggal_expired" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+            </div>
+            <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Ganti Foto (opsional)</label>
                 <input type="file" name="gambar" accept="image/*" class="w-full text-sm text-slate-500">
             </div>
@@ -283,8 +318,8 @@
         const kw = document.getElementById('catalogSearch').value.toLowerCase().trim();
         document.querySelectorAll('.catalog-card').forEach(card => {
             const matchName = card.dataset.name.includes(kw);
-            const matchCat = currentCat === 'all' || card.dataset.cat === currentCat;
-            card.classList.toggle('hidden', !(matchName && matchCat));
+            const matchCat = currentCat === 'all' || String(card.dataset.cat) === String(currentCat);
+            card.style.display = (matchName && matchCat) ? '' : 'none';
         });
     }
 
@@ -299,6 +334,7 @@
         document.getElementById('detailBeli').textContent = formatRp(item.harga_beli);
         document.getElementById('detailStok').textContent = item.stok + ' pcs';
         document.getElementById('detailStokMin').textContent = item.stok_minimal + ' pcs';
+        document.getElementById('detailExp').textContent = item.tanggal_expired_label || 'Tidak ada';
 
         const promoBox = document.getElementById('detailPromoBox');
         const promoList = document.getElementById('detailPromoList');
@@ -327,6 +363,7 @@
         document.getElementById('editHargaBeli').value = item.harga_beli;
         document.getElementById('editStok').value = item.stok;
         document.getElementById('editStokMin').value = item.stok_minimal;
+        document.getElementById('editExpired').value = item.tanggal_expired || '';
         document.getElementById('editModal').classList.remove('hidden');
     }
 

@@ -33,6 +33,7 @@ class BarangMasukController extends Controller
             'jumlah_masuk' => ['required', 'integer', 'min:1'],
             'harga_beli_satuan' => ['required', 'integer', 'min:0'],
             'tanggal_masuk' => ['required', 'date'],
+            'tanggal_expired' => ['nullable', 'date'],
         ], [
             'barang_id.required' => 'Pilih barang yang akan di-restock.',
             'nama_supplier.required' => 'Nama supplier wajib diisi.',
@@ -52,6 +53,9 @@ class BarangMasukController extends Controller
             $barang = Barang::where('id', $validated['barang_id'])->lockForUpdate()->firstOrFail();
             $barang->stok += $validated['jumlah_masuk'];
             $barang->harga_beli = $validated['harga_beli_satuan'];
+            if (! empty($validated['tanggal_expired'])) {
+                $barang->tanggal_expired = $validated['tanggal_expired'];
+            }
             $barang->save();
         });
 

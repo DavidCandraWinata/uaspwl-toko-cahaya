@@ -68,19 +68,24 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-center">
-                                @if ($trx->status_bayar === 'kasbon')
-                                    <form action="{{ route('kasbon.lunasi', $trx) }}" method="POST"
-                                          onsubmit="return confirm('Tandai kasbon {{ addslashes($trx->nama_pelanggan) }} sebesar Rp {{ number_format($trx->total_harga, 0, ',', '.') }} sebagai LUNAS?')">
-                                        @csrf
-                                        <button type="submit"
-                                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#064E3B] text-white text-xs font-bold transition">
-                                            <i class="fa-solid fa-check-double"></i>
-                                            <span>Lunasi</span>
-                                        </button>
-                                    </form>
-                                @else
-                                    <span class="text-xs text-slate-400">Selesai</span>
-                                @endif
+                                <div class="flex items-center justify-center gap-2">
+                                    @if ($trx->status_bayar === 'kasbon')
+                                        <form action="{{ route('kasbon.lunasi', $trx) }}" method="POST"
+                                              onsubmit="return confirm('Tandai kasbon {{ addslashes($trx->nama_pelanggan) }} sebesar Rp {{ number_format($trx->total_harga, 0, ',', '.') }} sebagai LUNAS?')">
+                                            @csrf
+                                            <button type="submit"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#064E3B] text-white text-xs font-bold transition">
+                                                <i class="fa-solid fa-check-double"></i>
+                                                <span>Lunasi</span>
+                                            </button>
+                                        </form>
+                                    @endif
+                                    <a href="{{ route('kasir.struk', $trx) }}"
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                                        <i class="fa-solid fa-print"></i>
+                                        <span>Struk</span>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty

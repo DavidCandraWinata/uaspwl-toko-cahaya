@@ -189,6 +189,58 @@
             </table>
         </div>
     </div>
+
+    <!-- Peringatan Barang Expired / Hampir Expired -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </span>
+                <div>
+                    <h2 class="text-base font-bold text-slate-800">Peringatan Barang Expired &amp; Hampir Expired (&le; 30 Hari)</h2>
+                    <p class="text-xs text-slate-400">Pantau tanggal kedaluwarsa barang agar produk tetap layak jual</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="text-xs uppercase text-slate-500 bg-slate-50">
+                    <tr>
+                        <th class="px-4 py-3 rounded-l-xl">Nama Barang</th>
+                        <th class="px-4 py-3">Kategori</th>
+                        <th class="px-4 py-3 text-center">Tanggal Expired</th>
+                        <th class="px-4 py-3 text-center">Stok</th>
+                        <th class="px-4 py-3 rounded-r-xl text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse ($barangExpired as $expItem)
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="px-4 py-3.5 font-bold text-slate-800">{{ $expItem->nama_barang }}</td>
+                            <td class="px-4 py-3.5 text-slate-600">{{ $expItem->kategori->nama_kategori ?? '-' }}</td>
+                            <td class="px-4 py-3.5 text-center font-semibold text-slate-700">{{ $expItem->tanggal_expired->format('d/m/Y') }}</td>
+                            <td class="px-4 py-3.5 text-center text-slate-700">{{ $expItem->stok }} pcs</td>
+                            <td class="px-4 py-3.5 text-center">
+                                @if ($expItem->statusExpired() === 'expired')
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Sudah Expired</span>
+                                @else
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700">Hampir Expired</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-4 py-8 text-center text-emerald-600 font-semibold">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Tidak ada barang yang mendekati tanggal expired.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 @endsection
 

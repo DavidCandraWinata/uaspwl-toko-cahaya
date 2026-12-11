@@ -41,6 +41,13 @@ class DashboardController extends Controller
             ->get();
         $jumlahStokMenipis = $stokMenipis->count();
 
+        // Peringatan Barang Expired / Hampir Expired (<= 30 hari)
+        $barangExpired = Barang::with('kategori')
+            ->whereNotNull('tanggal_expired')
+            ->whereDate('tanggal_expired', '<=', Carbon::today()->addDays(30))
+            ->orderBy('tanggal_expired')
+            ->get();
+
         // Grafik Perbandingan Penjualan vs Laba (7 Hari Terakhir)
         $harianLabels = [];
         $harianPenjualan = [];
@@ -106,6 +113,7 @@ class DashboardController extends Controller
             'jumlahKasbonBelumLunas',
             'stokMenipis',
             'jumlahStokMenipis',
+            'barangExpired',
             'harianLabels',
             'harianPenjualan',
             'harianLaba',

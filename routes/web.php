@@ -65,5 +65,6 @@ Route::post('/kasbon/{penjualan}/lunasi', [KasbonController::class, 'lunasi'])->
 // Halaman Kasir
 Route::get('/kasir/pos', [PosController::class, 'index'])->name('kasir.pos');
 Route::post('/kasir/pos/transaksi', [PosController::class, 'store'])->name('kasir.pos.store');
+Route::get('/kasir/struk/{penjualan}', [PosController::class, 'struk'])->name('kasir.struk');
 Route::get('/kasir/barang', [KasirBarangController::class, 'index'])->name('kasir.barang');
 Route::get('/kasir/riwayat', [RiwayatController::class, 'index'])->name('kasir.riwayat');

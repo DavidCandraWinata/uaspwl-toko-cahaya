@@ -141,8 +141,8 @@
 
             <button type="button" id="btnCheckout" onclick="submitTransaction()"
                     class="w-full py-3.5 px-5 rounded-xl bg-[#15803D] hover:bg-[#064E3B] disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-emerald-700/20 flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-check-circle"></i>
-                <span>Simpan Transaksi</span>
+                <i class="fa-solid fa-print"></i>
+                <span>Simpan &amp; Cetak Struk</span>
             </button>
         </div>
     </div>
@@ -218,8 +218,8 @@
         const keyword = document.getElementById('posSearch').value.toLowerCase().trim();
         document.querySelectorAll('.product-card').forEach(card => {
             const matchName = card.dataset.name.includes(keyword);
-            const matchCat = selectedCategory === 'all' || card.dataset.kategori === selectedCategory;
-            card.classList.toggle('hidden', !(matchName && matchCat));
+            const matchCat = selectedCategory === 'all' || String(card.dataset.kategori) === String(selectedCategory);
+            card.style.display = (matchName && matchCat) ? '' : 'none';
         });
     }
 
@@ -380,16 +380,15 @@
                 const firstErr = data.errors ? Object.values(data.errors)[0][0] : (data.message || 'Gagal memproses transaksi.');
                 showError(firstErr);
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-check-circle"></i><span>Simpan Transaksi</span>';
+                btn.innerHTML = '<i class="fa-solid fa-print"></i><span>Simpan &amp; Cetak Struk</span>';
                 return;
             }
 
-            alert(data.message || 'Transaksi berhasil disimpan!');
             window.location.href = data.redirect_url;
         } catch (err) {
             showError('Terjadi kesalahan jaringan. Silakan coba lagi.');
             btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-check-circle"></i><span>Simpan Transaksi</span>';
+            btn.innerHTML = '<i class="fa-solid fa-print"></i><span>Simpan &amp; Cetak Struk</span>';
         }
     }
 

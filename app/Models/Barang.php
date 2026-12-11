@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,8 +23,34 @@ class Barang extends Model
         'harga_beli',
         'stok',
         'stok_minimal',
+        'tanggal_expired',
         'gambar',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'tanggal_expired' => 'date',
+        ];
+    }
+
+    public function statusExpired(): ?string
+    {
+        if (! $this->tanggal_expired) {
+            return null;
+        }
+
+        $today = Carbon::today();
+        if ($this->tanggal_expired->lt($today)) {
+            return 'expired';
+        }
+
+        if ($this->tanggal_expired->lte($today->copy()->addDays(30))) {
+            return 'hampir_expired';
+        }
+
+        return 'aman';
+    }
 
     public function kategori(): BelongsTo
     {

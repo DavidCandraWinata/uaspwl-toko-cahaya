@@ -41,8 +41,8 @@
         <aside class="no-print w-64 bg-[#064E3B] text-white flex flex-col shrink-0 shadow-xl fixed inset-y-0 left-0 z-30">
             <!-- Brand -->
             <div class="px-6 py-6 flex flex-col items-center border-b border-white/10">
-                <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-2">
-                    <i class="fa-solid fa-cart-shopping text-2xl text-emerald-200"></i>
+                <div class="w-16 h-16 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border-2 border-white/30 mb-2.5 overflow-hidden">
+                    <img src="{{ asset('images/logo-toko-cahaya.jpg') }}" alt="Logo Toko Cahaya" class="w-full h-full object-contain">
                 </div>
                 <span class="text-lg font-extrabold tracking-tight">
                     Toko <span class="text-amber-300">Cahaya</span>
