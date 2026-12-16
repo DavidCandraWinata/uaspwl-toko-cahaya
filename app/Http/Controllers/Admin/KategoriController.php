@@ -11,8 +11,12 @@ use Illuminate\View\View;
 
 class KategoriController extends Controller
 {
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $kategori = Kategori::withCount('barang')->orderBy('id', 'asc')->paginate(10);
 
         return view('admin.kategori.index', compact('kategori'));
@@ -20,6 +24,10 @@ class KategoriController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'nama_kategori' => ['required', 'string', 'max:100', 'unique:kategori,nama_kategori'],
             'ikon' => ['nullable', 'string', 'max:100'],
@@ -35,6 +43,10 @@ class KategoriController extends Controller
 
     public function update(Request $request, Kategori $kategori): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'nama_kategori' => ['required', 'string', 'max:100', Rule::unique('kategori', 'nama_kategori')->ignore($kategori->id)],
             'ikon' => ['nullable', 'string', 'max:100'],
@@ -50,6 +62,10 @@ class KategoriController extends Controller
 
     public function destroy(Kategori $kategori): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         if ($kategori->barang()->exists()) {
             return redirect()->route('admin.kategori.index')
                 ->with('error', 'Kategori tidak dapat dihapus karena masih memiliki data barang.');

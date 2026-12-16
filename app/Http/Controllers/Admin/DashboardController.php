@@ -7,13 +7,18 @@ use App\Models\Barang;
 use App\Models\DetailPenjualan;
 use App\Models\Penjualan;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $now = Carbon::now();
 
         // 1. KPI: Total Penjualan Bulan Ini

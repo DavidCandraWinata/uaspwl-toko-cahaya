@@ -12,8 +12,12 @@ use Illuminate\View\View;
 
 class BarangController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $kategoriId = $request->get('kategori_id');
         $search = $request->get('search');
 
@@ -30,6 +34,10 @@ class BarangController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'kategori_id' => ['required', 'exists:kategori,id'],
             'nama_barang' => ['required', 'string', 'max:150'],
@@ -52,6 +60,10 @@ class BarangController extends Controller
 
     public function update(Request $request, Barang $barang): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'kategori_id' => ['required', 'exists:kategori,id'],
             'nama_barang' => ['required', 'string', 'max:150'],
@@ -77,6 +89,10 @@ class BarangController extends Controller
 
     public function destroy(Barang $barang): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         if ($barang->gambar && Storage::disk('public')->exists($barang->gambar)) {
             Storage::disk('public')->delete($barang->gambar);
         }

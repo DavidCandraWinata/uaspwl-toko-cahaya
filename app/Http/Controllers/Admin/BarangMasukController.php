@@ -13,8 +13,12 @@ use Illuminate\View\View;
 
 class BarangMasukController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $selectedBarangId = $request->get('barang_id');
         $barangList = Barang::with('kategori')->orderBy('nama_barang')->get();
         $riwayat = BarangMasuk::with(['barang', 'user'])
@@ -27,6 +31,10 @@ class BarangMasukController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'barang_id' => ['required', 'exists:barang,id'],
             'nama_supplier' => ['required', 'string', 'max:150'],

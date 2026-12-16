@@ -25,40 +25,57 @@ Route::get('/', function () {
 });
 
 // Login & Logout
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+});
 
-// Halaman Admin
-Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-Route::get('/admin/kasir', [AdminKasirController::class, 'index'])->name('admin.kasir.index');
-Route::post('/admin/kasir', [AdminKasirController::class, 'store'])->name('admin.kasir.store');
-Route::put('/admin/kasir/{kasir}', [AdminKasirController::class, 'update'])->name('admin.kasir.update');
-Route::delete('/admin/kasir/{kasir}', [AdminKasirController::class, 'destroy'])->name('admin.kasir.destroy');
+// Halaman Khusus Admin
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'cekrole:admin'])
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-Route::get('/admin/kategori', [AdminKategoriController::class, 'index'])->name('admin.kategori.index');
-Route::post('/admin/kategori', [AdminKategoriController::class, 'store'])->name('admin.kategori.store');
-Route::put('/admin/kategori/{kategori}', [AdminKategoriController::class, 'update'])->name('admin.kategori.update');
-Route::delete('/admin/kategori/{kategori}', [AdminKategoriController::class, 'destroy'])->name('admin.kategori.destroy');
+        Route::get('/kasir', [AdminKasirController::class, 'index'])->name('kasir.index');
+        Route::post('/kasir', [AdminKasirController::class, 'store'])->name('kasir.store');
+        Route::put('/kasir/{kasir}', [AdminKasirController::class, 'update'])->name('kasir.update');
+        Route::delete('/kasir/{kasir}', [AdminKasirController::class, 'destroy'])->name('kasir.destroy');
 
-Route::get('/admin/barang', [AdminBarangController::class, 'index'])->name('admin.barang.index');
-Route::post('/admin/barang', [AdminBarangController::class, 'store'])->name('admin.barang.store');
-Route::put('/admin/barang/{barang}', [AdminBarangController::class, 'update'])->name('admin.barang.update');
-Route::delete('/admin/barang/{barang}', [AdminBarangController::class, 'destroy'])->name('admin.barang.destroy');
+        Route::get('/kategori', [AdminKategoriController::class, 'index'])->name('kategori.index');
+        Route::post('/kategori', [AdminKategoriController::class, 'store'])->name('kategori.store');
+        Route::put('/kategori/{kategori}', [AdminKategoriController::class, 'update'])->name('kategori.update');
+        Route::delete('/kategori/{kategori}', [AdminKategoriController::class, 'destroy'])->name('kategori.destroy');
 
-Route::get('/admin/barang-masuk', [AdminBarangMasukController::class, 'index'])->name('admin.barang_masuk.index');
-Route::post('/admin/barang-masuk', [AdminBarangMasukController::class, 'store'])->name('admin.barang_masuk.store');
+        Route::get('/barang', [AdminBarangController::class, 'index'])->name('barang.index');
+        Route::post('/barang', [AdminBarangController::class, 'store'])->name('barang.store');
+        Route::put('/barang/{barang}', [AdminBarangController::class, 'update'])->name('barang.update');
+        Route::delete('/barang/{barang}', [AdminBarangController::class, 'destroy'])->name('barang.destroy');
 
-Route::get('/admin/laporan', [AdminLaporanController::class, 'index'])->name('admin.laporan.index');
+        Route::get('/barang-masuk', [AdminBarangMasukController::class, 'index'])->name('barang_masuk.index');
+        Route::post('/barang-masuk', [AdminBarangMasukController::class, 'store'])->name('barang_masuk.store');
 
-// Daftar Kasbon (Admin & Kasir)
-Route::get('/kasbon', [KasbonController::class, 'index'])->name('kasbon.index');
-Route::post('/kasbon/{penjualan}/lunasi', [KasbonController::class, 'lunasi'])->name('kasbon.lunasi');
+        Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
+    });
 
-// Halaman Kasir
-Route::get('/kasir/pos', [PosController::class, 'index'])->name('kasir.pos');
-Route::post('/kasir/pos/transaksi', [PosController::class, 'store'])->name('kasir.pos.store');
-Route::get('/kasir/struk/{penjualan}', [PosController::class, 'struk'])->name('kasir.struk');
-Route::get('/kasir/barang', [KasirBarangController::class, 'index'])->name('kasir.barang');
-Route::get('/kasir/riwayat', [RiwayatController::class, 'index'])->name('kasir.riwayat');
+// Halaman Bersama (Admin & Kasir yang sudah login)
+Route::middleware('auth')->group(function () {
+    Route::get('/kasbon', [KasbonController::class, 'index'])->name('kasbon.index');
+    Route::post('/kasbon/{penjualan}/lunasi', [KasbonController::class, 'lunasi'])->name('kasbon.lunasi');
+    Route::get('/kasir/struk/{penjualan}', [PosController::class, 'struk'])->name('kasir.struk');
+});
+
+// Halaman Khusus Kasir
+Route::prefix('kasir')
+    ->name('kasir.')
+    ->middleware(['auth', 'cekrole:kasir'])
+    ->group(function () {
+        Route::get('/pos', [PosController::class, 'index'])->name('pos');
+        Route::post('/pos/transaksi', [PosController::class, 'store'])->name('pos.store');
+        Route::get('/barang', [KasirBarangController::class, 'index'])->name('barang');
+        Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
+    });

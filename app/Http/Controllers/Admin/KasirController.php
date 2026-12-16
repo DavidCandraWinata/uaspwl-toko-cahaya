@@ -12,8 +12,12 @@ use Illuminate\View\View;
 
 class KasirController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $search = $request->get('search');
 
         $kasir = User::where('role', 'kasir')
@@ -27,6 +31,10 @@ class KasirController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100', 'unique:users,name'],
             'password' => ['required', 'string', 'min:6'],
@@ -48,6 +56,10 @@ class KasirController extends Controller
 
     public function update(Request $request, User $kasir): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         if ($kasir->role !== 'kasir') {
             abort(403);
         }
@@ -73,6 +85,10 @@ class KasirController extends Controller
 
     public function destroy(User $kasir): RedirectResponse
     {
+        if ($redirect = $this->cekAdmin()) {
+            return $redirect;
+        }
+
         if ($kasir->role !== 'kasir') {
             abort(403);
         }

@@ -9,8 +9,12 @@ use Illuminate\View\View;
 
 class KasbonController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($redirect = $this->cekLogin()) {
+            return $redirect;
+        }
+
         $status = $request->get('status', 'kasbon');
         $search = $request->get('search');
 
@@ -35,6 +39,10 @@ class KasbonController extends Controller
 
     public function lunasi(Penjualan $penjualan): RedirectResponse
     {
+        if ($redirect = $this->cekLogin()) {
+            return $redirect;
+        }
+
         if ($penjualan->status_bayar === 'lunas') {
             return back()->with('error', 'Transaksi ini sudah berstatus lunas.');
         }

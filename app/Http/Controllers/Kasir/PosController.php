@@ -8,6 +8,7 @@ use App\Models\DetailPenjualan;
 use App\Models\Kategori;
 use App\Models\Penjualan;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,8 +17,12 @@ use Illuminate\View\View;
 
 class PosController extends Controller
 {
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
+        if ($redirect = $this->cekKasir()) {
+            return $redirect;
+        }
+
         $kategoriList = Kategori::orderBy('nama_kategori')->get();
         $barangList = Barang::with('kategori')->orderBy('nama_barang')->get();
 
@@ -26,6 +31,10 @@ class PosController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        if (! Auth::check() || Auth::user()->role !== 'kasir') {
+            return response()->json(['message' => 'Akses ditolak! Silakan login sebagai Kasir.'], 403);
+        }
+
         $validated = $request->validate([
             'items' => ['required', 'array', 'min:1'],
             'items.*.barang_id' => ['required', 'integer', 'exists:barang,id'],
@@ -124,8 +133,12 @@ class PosController extends Controller
         ]);
     }
 
-    public function struk(Penjualan $penjualan): View
+    public function struk(Penjualan $penjualan): View|RedirectResponse
     {
+        if ($redirect = $this->cekLogin()) {
+            return $redirect;
+        }
+
         $penjualan->load(['user', 'detailPenjualan.barang']);
 
         return view('kasir.struk', compact('penjualan'));
