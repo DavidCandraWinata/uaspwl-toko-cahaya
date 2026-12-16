@@ -96,8 +96,7 @@
         <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <h2 class="text-base font-bold text-slate-800">Top 5 Best Seller</h2>
-                    <p class="text-xs text-slate-400">Produk paling laris terjual</p>
+                    <h2 class="text-base font-bold text-slate-800">Produk paling laris terjual</h2>
                 </div>
                 <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center">
                     <i class="fa-solid fa-trophy"></i>
@@ -110,7 +109,7 @@
                         <div class="relative shrink-0">
                             @if ($prod->gambar)
                                 <img src="{{ asset('storage/' . $prod->gambar) }}" alt="{{ $prod->nama_barang }}"
-                                     class="w-11 h-11 rounded-xl object-cover border border-slate-200">
+                                     class="w-11 h-11 rounded-xl object-contain p-0.5 bg-white border border-slate-200">
                             @else
                                 <div class="w-11 h-11 rounded-xl bg-emerald-100/70 text-[#15803D] flex items-center justify-center text-base">
                                     <i class="{{ $prod->ikon ?: 'fa-solid fa-box' }}"></i>

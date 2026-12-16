@@ -90,9 +90,9 @@
                 <span>Rp {{ number_format($penjualan->total_harga, 0, ',', '.') }}</span>
             </div>
             @if ($penjualan->status_bayar === 'kasbon')
-                <div class="flex justify-between text-amber-700 font-bold">
-                    <span>Keterangan</span>
-                    <span>Dicatat sebagai Kasbon</span>
+                <div class="flex justify-between gap-3 text-amber-700 font-bold">
+                    <span class="shrink-0">Keterangan</span>
+                    <span class="text-right">Dicatat sebagai Kasbon</span>
                 </div>
             @else
                 <div class="flex justify-between text-slate-600">

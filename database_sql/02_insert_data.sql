@@ -36,7 +36,12 @@ INSERT INTO `barang` (`id`, `kategori_id`, `nama_barang`, `harga`, `harga_beli`,
 (12, 3, 'Aqua Botol 600ml',            4000,  2800, 90, 10, NULL),
 (13, 4, 'Wajan Teflon 24cm',          65000, 50000,  5,  8, NULL),
 (14, 4, 'Spatula Stainless',          18000, 13000, 15,  5, NULL),
-(15, 4, 'Panci Rebus 18cm',           45000, 35000, 12,  5, NULL);
+(15, 4, 'Panci Rebus 18cm',           45000, 35000, 12,  5, NULL),
+(16, 1, 'Kecap Manis Bango 210ml',    14000, 11500, 24,  6, NULL),
+(17, 1, 'Kopi Kapal Api Special 165g',16500, 13500, 30,  8, NULL),
+(18, 2, 'Penghapus Faber-Castell',     3500,  2200, 50, 10, NULL),
+(19, 3, 'Vit Galon 19L (Isi Ulang)',  18000, 14000, 25,  8, NULL),
+(20, 4, 'Pisau Dapur Stainless',      22000, 16000, 14,  5, NULL);
 
 -- 4. Promo & Diskon
 INSERT INTO `diskon` (`id`, `barang_id`, `nama_promo`, `tipe`, `nilai_diskon`, `minimal_qty`, `status`) VALUES

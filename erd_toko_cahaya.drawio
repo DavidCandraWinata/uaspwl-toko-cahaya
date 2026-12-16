@@ -1,0 +1,204 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T15:22:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="erd-toko-cahaya" name="ERD Toko Cahaya">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="860" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Entity Relationship Diagram (ERD) — Database Toko Cahaya (project_uas)" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#000000;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="290" y="20" width="700" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- 1. KATEGORI (Kiri Atas) -->
+        <mxCell id="tbl-kategori" value="kategori" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="250" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="kat-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-kategori">
+          <mxGeometry y="32" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="kat-2" value="      nama_kategori : VARCHAR(100) UQ" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-kategori">
+          <mxGeometry y="60" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="kat-3" value="      ikon : VARCHAR(100) NULL" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-kategori">
+          <mxGeometry y="88" width="250" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 2. BARANG (Tengah Atas) -->
+        <mxCell id="tbl-barang" value="barang" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="450" y="80" width="290" height="284" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="32" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-2" value="FK  kategori_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="60" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-3" value="      nama_barang : VARCHAR(150)" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="88" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-4" value="      harga : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="116" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-5" value="      harga_beli : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="144" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-6" value="      stok : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="172" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-7" value="      stok_minimal : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="200" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-8" value="      tanggal_expired : DATE NULL" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="228" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="brg-9" value="      gambar : VARCHAR(255) NULL" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-barang">
+          <mxGeometry y="256" width="290" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 3. BARANG_MASUK (Kanan Atas) -->
+        <mxCell id="tbl-masuk" value="barang_masuk" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="90" width="290" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="32" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-2" value="FK  barang_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="60" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-3" value="FK  user_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="88" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-4" value="      nama_supplier : VARCHAR(150)" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="116" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-5" value="      jumlah_masuk : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="144" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-6" value="      harga_beli_satuan : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="172" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bm-7" value="      tanggal_masuk : DATE" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-masuk">
+          <mxGeometry y="200" width="290" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 4. DETAIL_PENJUALAN (Kiri Bawah) -->
+        <mxCell id="tbl-detail" value="detail_penjualan" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="290" height="256" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="32" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-2" value="FK  penjualan_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="60" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-3" value="FK  barang_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="88" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-4" value="      jumlah : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="116" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-5" value="      harga_satuan : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="144" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-6" value="      harga_beli_saat_transaksi : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="172" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-7" value="      harga_jual_saat_transaksi : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="200" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-8" value="      subtotal : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-detail">
+          <mxGeometry y="228" width="290" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 5. PENJUALAN (Tengah Bawah) -->
+        <mxCell id="tbl-penjualan" value="penjualan" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="450" y="470" width="290" height="312" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="32" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-2" value="      kode_transaksi : VARCHAR(50) UQ" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="60" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-3" value="FK  user_id : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=2;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="88" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-4" value="      nama_pelanggan : VARCHAR(150) NULL" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="116" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-5" value="      tanggal_penjualan : DATETIME" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="144" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-6" value="      total_harga : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="172" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-7" value="      bayar : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="200" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-8" value="      kembalian : INT" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="228" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-9" value="      status_bayar : ENUM('lunas', 'kasbon')" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="256" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pj-10" value="      tanggal_lunas : DATE NULL" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-penjualan">
+          <mxGeometry y="284" width="290" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 6. USERS (Kanan Bawah) -->
+        <mxCell id="tbl-users" value="users" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="470" width="290" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="usr-1" value="PK  id : INT (AI)" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="tbl-users">
+          <mxGeometry y="32" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="usr-2" value="      name : VARCHAR(100) UQ" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-users">
+          <mxGeometry y="60" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="usr-3" value="      password : VARCHAR(255)" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-users">
+          <mxGeometry y="88" width="290" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="usr-4" value="      role : ENUM('admin', 'kasir')" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontColor=#000000;" vertex="1" parent="tbl-users">
+          <mxGeometry y="116" width="290" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- RELASI CROW'S FOOT (Rapi, Orthogonal, Tanpa Tumpang Tindih) -->
+        <!-- 1. kategori (1) -> barang (N) -->
+        <mxCell id="rel-kat-brg" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="kat-1" target="brg-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. barang (1) -> barang_masuk (N) -->
+        <mxCell id="rel-brg-bm" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="brg-1" target="bm-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. users (1) -> barang_masuk (N) -->
+        <mxCell id="rel-usr-bm" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="tbl-users" target="tbl-masuk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. users (1) -> penjualan (N) -->
+        <mxCell id="rel-usr-pj" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="usr-1" target="pj-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. penjualan (1) -> detail_penjualan (N) -->
+        <mxCell id="rel-pj-dp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="pj-1" target="dp-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. barang (1) -> detail_penjualan (N) -->
+        <mxCell id="rel-brg-dp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="brg-1" target="dp-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="126" />
+              <mxPoint x="400" y="572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

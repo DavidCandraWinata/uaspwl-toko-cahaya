@@ -30,6 +30,7 @@
         @media print {
             .no-print { display: none !important; }
             .print-only { display: block !important; }
+            .print-main { margin-left: 0 !important; width: 100% !important; }
             body { background: #fff !important; }
         }
     </style>
@@ -138,7 +139,7 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 ml-64 flex flex-col min-h-screen">
+        <div class="print-main flex-1 ml-64 flex flex-col min-h-screen">
             <main class="flex-1 p-6 lg:p-8">
                 @if (session('success'))
                     <div class="no-print mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center justify-between shadow-sm">

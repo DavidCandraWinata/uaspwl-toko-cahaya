@@ -53,8 +53,8 @@
         </div>
     </div>
 
-    <!-- Grid Card E-Commerce (3-4 Kolom) -->
-    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+    <!-- Grid Card E-Commerce Responsif Otomatis (Auto-Fill saat layar lebar / zoom out) -->
+    <div id="catalogGrid" class="grid grid-cols-[repeat(auto-fill,minmax(175px,1fr))] gap-4">
         @foreach ($barang as $item)
             @php
                 $isLowStock = $item->stok <= $item->stok_minimal;
@@ -80,12 +80,12 @@
                  data-cat="{{ $item->kategori_id }}"
                  onclick='openDetailModal(@json($detailPayload))'>
                 <!-- Image + Badges -->
-                <div class="relative h-44 bg-slate-50 flex items-center justify-center overflow-hidden">
+                <div class="relative h-32 bg-white flex items-center justify-center overflow-hidden border-b border-slate-100 p-2">
                     @if ($item->gambar)
                         <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_barang }}"
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                             class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                     @else
-                        <i class="{{ $item->kategori->ikon ?? 'fa-solid fa-box' }} text-5xl text-[#15803D]/60 group-hover:scale-110 transition-transform duration-300"></i>
+                        <i class="{{ $item->kategori->ikon ?? 'fa-solid fa-box' }} text-4xl text-[#15803D]/60 group-hover:scale-110 transition-transform duration-300"></i>
                     @endif
 
                     <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -107,21 +107,21 @@
                 </div>
 
                 <!-- Content -->
-                <div class="p-4 flex-1 flex flex-col justify-between">
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
                             {{ $item->kategori->nama_kategori ?? '-' }}
                         </span>
-                        <h3 class="text-base font-bold text-slate-800 mt-2 line-clamp-2">{{ $item->nama_barang }}</h3>
+                        <h3 class="text-sm font-bold text-slate-800 mt-1.5 line-clamp-2 leading-snug">{{ $item->nama_barang }}</h3>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-end justify-between">
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-end justify-between">
                         <div>
-                            <p class="text-[11px] text-slate-400">Harga Jual</p>
-                            <p class="text-lg font-extrabold text-[#15803D]">Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
+                            <p class="text-[10px] text-slate-400">Harga Jual</p>
+                            <p class="text-sm font-extrabold text-[#15803D]">Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-[11px] text-slate-400">Stok</p>
-                            <span class="text-sm font-extrabold {{ $isLowStock ? 'text-red-600' : 'text-slate-700' }}">{{ $item->stok }} pcs</span>
+                            <p class="text-[10px] text-slate-400">Stok</p>
+                            <span class="text-xs font-extrabold {{ $isLowStock ? 'text-red-600' : 'text-slate-700' }}">{{ $item->stok }} pcs</span>
                         </div>
                     </div>
                 </div>
@@ -311,7 +311,7 @@
     function openDetailModal(item) {
         const thumb = document.getElementById('detailThumb');
         thumb.innerHTML = item.gambar
-            ? `<img src="${item.gambar}" class="w-full h-full object-cover">`
+            ? `<img src="${item.gambar}" class="w-full h-full object-contain p-1 bg-white">`
             : `<i class="${item.ikon} text-3xl text-[#15803D]"></i>`;
         document.getElementById('detailKat').textContent = item.kategori;
         document.getElementById('detailNama').textContent = item.nama_barang;

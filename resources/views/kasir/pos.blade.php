@@ -41,10 +41,10 @@
                      data-kategori="{{ $item->kategori_id }}"
                      onclick="addToCart({{ $item->id }}, '{{ addslashes($item->nama_barang) }}', {{ $item->harga }}, {{ $item->stok }})">
                     <div>
-                        <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center overflow-hidden mb-3 border border-slate-100">
+                        <div class="h-28 rounded-xl bg-white flex items-center justify-center overflow-hidden mb-3 border border-slate-100 p-1.5">
                             @if ($item->gambar)
                                 <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_barang }}"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-200">
+                                     class="w-full h-full object-contain group-hover:scale-105 transition duration-200">
                             @else
                                 <i class="{{ $item->kategori->ikon ?? 'fa-solid fa-box' }} text-4xl text-[#15803D]/70 group-hover:scale-110 transition"></i>
                             @endif
@@ -252,16 +252,12 @@
             return;
         }
 
-        container.innerHTML = cart.map((item, idx) => {
-            const discPerUnit = getBestDiscountPerUnit(item.barang_id, item.harga, item.jumlah);
-            const finalUnit = Math.max(0, item.harga - discPerUnit);
-            return `
+        container.innerHTML = cart.map((item, idx) => `
             <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold text-slate-800 truncate">${item.nama}</p>
                     <p class="text-xs text-slate-500">
-                        ${formatRupiah(finalUnit)} &times; ${item.jumlah}
-                        ${discPerUnit > 0 ? `<span class="text-amber-600 font-bold ml-1">(-${formatRupiah(discPerUnit * item.jumlah)})</span>` : ''}
+                        ${formatRupiah(item.harga)} &times; ${item.jumlah}
                     </p>
                 </div>
                 <div class="flex items-center gap-1">
@@ -270,10 +266,9 @@
                     <button type="button" onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50 hover:text-[#15803D] font-bold text-xs">+</button>
                 </div>
                 <div class="text-right min-w-[74px]">
-                    <p class="text-xs font-extrabold text-slate-800">${formatRupiah(finalUnit * item.jumlah)}</p>
+                    <p class="text-xs font-extrabold text-slate-800">${formatRupiah(item.harga * item.jumlah)}</p>
                 </div>
-            </div>`;
-        }).join('');
+            </div>`).join('');
 
         updateTotals();
     }
@@ -316,8 +311,7 @@
 
         let totalBayar = 0;
         cart.forEach(item => {
-            const discPerUnit = getBestDiscountPerUnit(item.barang_id, item.harga, item.jumlah);
-            totalBayar += Math.max(0, item.harga - discPerUnit) * item.jumlah;
+            totalBayar += item.harga * item.jumlah;
         });
 
         const bayar = parseInt(document.getElementById('uangBayar').value || '0', 10);
